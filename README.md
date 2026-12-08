@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sameer — Full Stack Developer Portfolio
 
-## Getting Started
+A modern, responsive developer portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, featuring a refined Deep Emerald & Soft Mint visual system.
 
-First, run the development server:
+---
 
+## ✨ Highlights
+
+- **Cinematic Preloader & Motion Layer:** Staggered emerald shutter reveal (`LoadingScreen`), scroll progress indicator, smooth scroll-reveal transitions, and a desktop-only animated custom cursor (`CustomCursor`) respecting `prefers-reduced-motion`.
+- **Responsive Navigation:** Sticky glassmorphic desktop navbar with active section tracking and a full-height mobile navigation drawer.
+- **Core Arsenal & Capabilities:** Curated tech stack showcase (`React`, `Next.js`, `Node.js`, `Express.js`, `MongoDB`, `TypeScript`, `Tailwind CSS`) with official brand SVGs.
+- **Selected Work Showcase:** Featured live web applications and backend systems including **ProShots**, **The Analogy**, **StockMate REST API**, and **Campus Seat Finder**.
+- **Timeline & Direct Communication Hub:** Continuous vertical journey timeline (`MyJourney`), one-click email copy, direct WhatsApp & email actions, social links, and downloadable resume (`/resume.pdf`).
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 (Turbopack) & React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+- **Typography:** Plus Jakarta Sans & Inter (`next/font/google`)
+- **Icons:** Lucide React & custom vector SVGs
+
+---
+
+## 🚀 Run Locally
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Open in browser:**
+   Visit [http://localhost:3000](http://localhost:3000).
+
+### Production Check
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📬 Connect
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Email:** [shaikh.sameer.76220@gmail.com](mailto:shaikh.sameer.76220@gmail.com)
+- **GitHub:** [github.com/SameerShaikh-7](https://github.com/SameerShaikh-7)
+- **LinkedIn:** [linkedin.com/in/sameer-shaikh76220](https://linkedin.com/in/sameer-shaikh76220)
