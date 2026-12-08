@@ -1,26 +1,163 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        overscroll-behavior: none;
+    }
+
+    main> :first-child {
+        margin-top: 0 !important;
+    }
+
+    main> :last-child {
+        margin-bottom: 0 !important;
+    }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::-webkit-scrollbar {
+    display: none;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- UX polish ---------- */
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+/* anchors land below the fixed navbar */
+::selection {
+    background: rgb(5 150 105 / 0.22);
+}
+
+:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+}
+
+main a[class*="rounded-full"]:active,
+main button:active {
+    scale: 0.96;
+}
+
+/* press feedback */
+
+/* ---------- Ambient motion ---------- */
+@keyframes float-y {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+@keyframes drift {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 36px 28px;
+    }
+}
+
+.float-a {
+    animation: float-y 5s ease-in-out infinite;
+}
+
+.float-b {
+    animation: float-y 6.5s ease-in-out -2s infinite;
+}
+
+.drift-a {
+    animation: drift 14s ease-in-out infinite;
+}
+
+.drift-b {
+    animation: drift 18s ease-in-out -6s infinite reverse;
+}
+
+/* ---------- Card tilt + spotlight (classes added by MotionEffects) ---------- */
+.tilt {
+    position: relative;
+    will-change: transform;
+    transition: transform 0.4s var(--ease), translate 0.3s var(--ease), box-shadow 0.3s;
+}
+
+.tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(5 150 105 / 0.14), transparent 60%);
+}
+
+.tilt:hover::after {
+    opacity: 1;
+}
+
+/* ---------- Magnetic buttons ---------- */
+.magnetic {
+    transition: transform 0.35s var(--ease), background-color 0.2s, color 0.2s, box-shadow 0.2s, translate 0.2s;
+}
+
+/* ---------- Scroll reveal (must come after .tilt so it wins during the reveal) ---------- */
+.rv {
+    transition: opacity 0.9s var(--ease), translate 0.9s var(--ease), scale 0.9s var(--ease), filter 0.9s var(--ease);
+}
+
+.rv:not(.in) {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.98;
+    filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+        cursor: none !important;
+    }
+
+    html.custom-cursor-active input,
+    html.custom-cursor-active textarea,
+    html.custom-cursor-active select,
+    html.custom-cursor-active [contenteditable="true"] {
+        cursor: text !important;
+    }
 }
