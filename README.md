@@ -38,7 +38,7 @@ A modern, responsive developer portfolio built with **Next.js 16 (App Router)**,
    ```
 
 3. **Open in browser:**
-   Visit [http://localhost:3000](http://localhost:3000).
+   Visit [sameer-portfolio-7.vercel.app).
 
 ### Production Check
 ```bash
